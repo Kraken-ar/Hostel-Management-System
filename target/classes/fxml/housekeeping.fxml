@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/22"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.softtechnology.hms.controllers.HousekeepingController"
+      styleClass="module-container" spacing="16">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="module-header">
+        <Label text="Housekeeping" styleClass="module-title" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="+ New Task" onAction="#handleNewTask" styleClass="btn-primary" />
+        <Button text="✎ Edit" onAction="#handleEditTask" styleClass="btn-secondary" />
+        <Button text="▶ Start" onAction="#handleStartTask" styleClass="btn-secondary" />
+        <Button text="✓ Complete" onAction="#handleCompleteTask" styleClass="btn-success" />
+        <Button text="— Skip" onAction="#handleSkipTask" styleClass="btn-warning" />
+        <Button text="✕ Delete" onAction="#handleDeleteTask" styleClass="btn-danger" />
+        <Button text="↻" onAction="#handleRefresh" styleClass="btn-secondary" />
+    </HBox>
+
+    <!-- Stats Bar -->
+    <HBox spacing="24" styleClass="stats-bar">
+        <Label fx:id="pendingLabel" text="Pending: 0" styleClass="stat-chip stat-chip-orange" />
+        <Label fx:id="inProgressLabel" text="In Progress: 0" styleClass="stat-chip stat-chip-blue" />
+        <Label fx:id="completedLabel" text="Completed: 0" styleClass="stat-chip stat-chip-green" />
+    </HBox>
+
+    <!-- Filters -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="filter-bar">
+        <Label text="Date:" />
+        <DatePicker fx:id="datePicker" prefWidth="160" />
+        <Button text="◀" onAction="#handlePrevDay" styleClass="btn-secondary" />
+        <Button text="▶" onAction="#handleNextDay" styleClass="btn-secondary" />
+        <Button text="Today" onAction="#handleToday" styleClass="btn-secondary" />
+        <Label text="  Status:" />
+        <ComboBox fx:id="statusFilter" prefWidth="160" />
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="taskTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="55" />
+            <TableColumn fx:id="colRoom" text="Room" prefWidth="80" />
+            <TableColumn fx:id="colTaskType" text="Task Type" prefWidth="130" />
+            <TableColumn fx:id="colAssigned" text="Assigned To" prefWidth="150" />
+            <TableColumn fx:id="colScheduled" text="Scheduled" prefWidth="110" />
+            <TableColumn fx:id="colCompleted" text="Completed" prefWidth="110" />
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="110" />
+            <TableColumn fx:id="colPriority" text="Priority" prefWidth="90" />
+        </columns>
+        <placeholder><Label text="No housekeeping tasks found." /></placeholder>
+    </TableView>
+</VBox>

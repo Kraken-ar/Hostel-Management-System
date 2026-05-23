@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/22"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.softtechnology.hms.controllers.DashboardController"
+            fitToWidth="true" styleClass="module-scroll">
+
+    <VBox spacing="20" styleClass="module-container">
+
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="module-header">
+            <Label text="Dashboard" styleClass="module-title" />
+            <Label fx:id="currentDateLabel" styleClass="date-label" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="↻ Refresh" onAction="#handleRefresh" styleClass="btn-secondary" />
+        </HBox>
+
+        <!-- Stats Row 1 -->
+        <HBox spacing="16" styleClass="stats-row">
+            <VBox styleClass="stat-card stat-blue" HBox.hgrow="ALWAYS">
+                <Label text="Total Rooms" styleClass="stat-title" />
+                <Label fx:id="totalRoomsLabel" text="0" styleClass="stat-value" />
+                <Label text="All rooms in hotel" styleClass="stat-sub" />
+            </VBox>
+            <VBox styleClass="stat-card stat-green" HBox.hgrow="ALWAYS">
+                <Label text="Available" styleClass="stat-title" />
+                <Label fx:id="availableRoomsLabel" text="0" styleClass="stat-value" />
+                <Label text="Ready to book" styleClass="stat-sub" />
+            </VBox>
+            <VBox styleClass="stat-card stat-red" HBox.hgrow="ALWAYS">
+                <Label text="Occupied" styleClass="stat-title" />
+                <Label fx:id="occupiedRoomsLabel" text="0" styleClass="stat-value" />
+                <Label text="Currently in use" styleClass="stat-sub" />
+            </VBox>
+            <VBox styleClass="stat-card stat-purple" HBox.hgrow="ALWAYS">
+                <Label text="Occupancy Rate" styleClass="stat-title" />
+                <Label fx:id="occupancyRateLabel" text="0%" styleClass="stat-value" />
+                <Label text="Current occupancy" styleClass="stat-sub" />
+            </VBox>
+        </HBox>
+
+        <!-- Stats Row 2 -->
+        <HBox spacing="16" styleClass="stats-row">
+            <VBox styleClass="stat-card stat-teal" HBox.hgrow="ALWAYS">
+                <Label text="Check-ins Today" styleClass="stat-title" />
+                <Label fx:id="todayCheckInsLabel" text="0" styleClass="stat-value" />
+                <Label text="Expected arrivals" styleClass="stat-sub" />
+            </VBox>
+            <VBox styleClass="stat-card stat-orange" HBox.hgrow="ALWAYS">
+                <Label text="Check-outs Today" styleClass="stat-title" />
+                <Label fx:id="todayCheckOutsLabel" text="0" styleClass="stat-value" />
+                <Label text="Expected departures" styleClass="stat-sub" />
+            </VBox>
+            <VBox styleClass="stat-card stat-indigo" HBox.hgrow="ALWAYS">
+                <Label text="Daily Revenue" styleClass="stat-title" />
+                <Label fx:id="dailyRevenueLabel" text="0.00" styleClass="stat-value" />
+                <Label text="Today's payments" styleClass="stat-sub" />
+            </VBox>
+            <VBox styleClass="stat-card stat-green" HBox.hgrow="ALWAYS">
+                <Label text="Monthly Revenue" styleClass="stat-title" />
+                <Label fx:id="monthlyRevenueLabel" text="0.00" styleClass="stat-value" />
+                <Label text="This month's payments" styleClass="stat-sub" />
+            </VBox>
+        </HBox>
+
+        <!-- Stats Row 3 -->
+        <HBox spacing="16" styleClass="stats-row">
+            <VBox styleClass="stat-card stat-blue" HBox.hgrow="ALWAYS">
+                <Label text="Total Guests" styleClass="stat-title" />
+                <Label fx:id="totalGuestsLabel" text="0" styleClass="stat-value" />
+                <Label text="Registered guests" styleClass="stat-sub" />
+            </VBox>
+            <VBox styleClass="stat-card stat-orange" HBox.hgrow="ALWAYS">
+                <Label text="Pending Housekeeping" styleClass="stat-title" />
+                <Label fx:id="pendingTasksLabel" text="0" styleClass="stat-value" />
+                <Label text="Tasks to complete" styleClass="stat-sub" />
+            </VBox>
+            <VBox styleClass="stat-card stat-red" HBox.hgrow="ALWAYS">
+                <Label text="Maintenance Issues" styleClass="stat-title" />
+                <Label fx:id="maintenanceLabel" text="0" styleClass="stat-value" />
+                <Label text="Active issues" styleClass="stat-sub" />
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" />
+        </HBox>
+
+        <!-- Room Status Grid -->
+        <VBox styleClass="card" spacing="12">
+            <Label text="Room Status Overview" styleClass="card-title" />
+            <HBox spacing="12" styleClass="legend-row">
+                <Label text="■ Available" styleClass="legend-available" />
+                <Label text="■ Occupied" styleClass="legend-occupied" />
+                <Label text="■ Reserved" styleClass="legend-reserved" />
+                <Label text="■ Maintenance" styleClass="legend-maintenance" />
+                <Label text="■ Cleaning" styleClass="legend-cleaning" />
+            </HBox>
+            <FlowPane fx:id="roomStatusGrid" hgap="8" vgap="8" />
+        </VBox>
+
+        <!-- Two-column tables -->
+        <HBox spacing="16">
+
+            <!-- Recent Reservations -->
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="8">
+                <Label text="Recent Reservations" styleClass="card-title" />
+                <TableView fx:id="recentReservationsTable" prefHeight="250">
+                    <columns>
+                        <TableColumn fx:id="resGuestCol" text="Guest" prefWidth="130" />
+                        <TableColumn fx:id="resRoomCol" text="Room" prefWidth="60" />
+                        <TableColumn fx:id="resCheckInCol" text="Check-In" prefWidth="90" />
+                        <TableColumn fx:id="resCheckOutCol" text="Check-Out" prefWidth="90" />
+                        <TableColumn fx:id="resStatusCol" text="Status" prefWidth="90" />
+                        <TableColumn fx:id="resTotalCol" text="Total" prefWidth="80" />
+                    </columns>
+                    <placeholder><Label text="No reservations" /></placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- Today's Check-ins -->
+            <VBox styleClass="card" prefWidth="340" spacing="8">
+                <Label text="Today's Check-Ins" styleClass="card-title" />
+                <TableView fx:id="checkInsTodayTable" prefHeight="250">
+                    <columns>
+                        <TableColumn fx:id="ciGuestCol" text="Guest" prefWidth="150" />
+                        <TableColumn fx:id="ciRoomCol" text="Room" prefWidth="70" />
+                        <TableColumn fx:id="ciStatusCol" text="Status" prefWidth="90" />
+                    </columns>
+                    <placeholder><Label text="No check-ins today" /></placeholder>
+                </TableView>
+            </VBox>
+        </HBox>
+
+    </VBox>
+</ScrollPane>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/22"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.softtechnology.hms.controllers.GuestController"
+      styleClass="module-container" spacing="16">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="module-header">
+        <Label text="Guest Management" styleClass="module-title" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="+ Add Guest" onAction="#handleAdd" styleClass="btn-primary" />
+        <Button text="✎ Edit" onAction="#handleEdit" styleClass="btn-secondary" />
+        <Button text="★ Toggle VIP" onAction="#handleToggleVip" styleClass="btn-warning" />
+        <Button text="✕ Delete" onAction="#handleDelete" styleClass="btn-danger" />
+        <Button text="↻ Refresh" onAction="#handleRefresh" styleClass="btn-secondary" />
+    </HBox>
+
+    <!-- Stats -->
+    <HBox spacing="24" styleClass="stats-bar">
+        <Label fx:id="totalLabel" text="Total Guests: 0" styleClass="stat-chip" />
+        <Label fx:id="vipLabel" text="VIP Guests: 0" styleClass="stat-chip stat-chip-gold" />
+    </HBox>
+
+    <!-- Filters -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="filter-bar">
+        <Label text="Search:" />
+        <TextField fx:id="searchField" promptText="Name, email, phone, ID number..." prefWidth="320" styleClass="search-field" />
+        <CheckBox fx:id="vipOnlyCheck" text="VIP Only" />
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="guestTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colName" text="Full Name" prefWidth="160" />
+            <TableColumn fx:id="colEmail" text="Email" prefWidth="180" />
+            <TableColumn fx:id="colPhone" text="Phone" prefWidth="130" />
+            <TableColumn fx:id="colNationality" text="Nationality" prefWidth="110" />
+            <TableColumn fx:id="colIdType" text="ID Type" prefWidth="120" />
+            <TableColumn fx:id="colIdNumber" text="ID Number" prefWidth="130" />
+            <TableColumn fx:id="colVip" text="Status" prefWidth="80" />
+            <TableColumn fx:id="colCreated" text="Registered" prefWidth="120" />
+        </columns>
+        <placeholder><Label text="No guests found." /></placeholder>
+    </TableView>
+</VBox>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/22"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.softtechnology.hms.controllers.MaintenanceController"
+      styleClass="module-container" spacing="16">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="module-header">
+        <Label text="Maintenance" styleClass="module-title" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="+ Report Issue" onAction="#handleReportIssue" styleClass="btn-primary" />
+        <Button text="✎ Edit" onAction="#handleEdit" styleClass="btn-secondary" />
+        <Button text="▶ Start Work" onAction="#handleStartWork" styleClass="btn-secondary" />
+        <Button text="✓ Complete" onAction="#handleCompleteWork" styleClass="btn-success" />
+        <Button text="✕ Cancel" onAction="#handleCancelLog" styleClass="btn-danger" />
+        <Button text="↻" onAction="#handleRefresh" styleClass="btn-secondary" />
+    </HBox>
+
+    <!-- Stats Bar -->
+    <HBox spacing="24" styleClass="stats-bar">
+        <Label fx:id="reportedLabel" text="Reported: 0" styleClass="stat-chip stat-chip-orange" />
+        <Label fx:id="inProgressLabel" text="In Progress: 0" styleClass="stat-chip stat-chip-blue" />
+        <Label fx:id="completedLabel" text="Completed: 0" styleClass="stat-chip stat-chip-green" />
+    </HBox>
+
+    <!-- Filters -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="filter-bar">
+        <Label text="Status:" />
+        <ComboBox fx:id="statusFilter" prefWidth="160" />
+        <Label fx:id="periodLabel" text="Period:" />
+        <ComboBox fx:id="periodFilter" prefWidth="130" />
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="maintenanceTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="55" />
+            <TableColumn fx:id="colRoom" text="Room" prefWidth="80" />
+            <TableColumn fx:id="colIssueType" text="Issue Type" prefWidth="110" />
+            <TableColumn fx:id="colDescription" text="Description" prefWidth="220" />
+            <TableColumn fx:id="colReportedBy" text="Reported By" prefWidth="130" />
+            <TableColumn fx:id="colAssignedTo" text="Assigned To" prefWidth="130" />
+            <TableColumn fx:id="colReportedDate" text="Reported" prefWidth="130" />
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="100" />
+            <TableColumn fx:id="colPriority" text="Priority" prefWidth="90" />
+            <TableColumn fx:id="colCost" text="Cost" prefWidth="85" />
+        </columns>
+        <placeholder><Label text="No maintenance issues found." /></placeholder>
+    </TableView>
+</VBox>

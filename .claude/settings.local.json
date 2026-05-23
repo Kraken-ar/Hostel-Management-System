@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn dependency:resolve -q)",
+      "Bash(set \"JAVA_HOME=C:\\\\Program Files\\\\openlogic-openjdk-21.0.3+9-windows-x64\")",
+      "Bash(set \"PATH=%JAVA_HOME%\\\\bin;%PATH%\")",
+      "Bash(mvn compile *)",
+      "Bash(export JAVA_HOME=\"C:/Program Files/openlogic-openjdk-21.0.3+9-windows-x64\")",
+      "Bash(export PATH=\"$JAVA_HOME/bin:$PATH\")",
+      "Bash(java -version)",
+      "Bash(javac -version)",
+      "Bash(set JAVA_HOME=C:\\\\Program Files\\\\openlogic-openjdk-21.0.3+9-windows-x64)",
+      "Bash(set PATH=%JAVA_HOME%\\\\bin)",
+      "Bash(%PATH%)",
+      "Bash(\"/c/Program Files/apache-maven-3.9.9/bin/mvn\" compile -q)"
+    ]
+  }
+}

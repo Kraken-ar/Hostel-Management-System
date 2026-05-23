@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/22"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.softtechnology.hms.controllers.UserManagementController"
+      styleClass="module-container" spacing="16">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="module-header">
+        <Label text="User Management" styleClass="module-title" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="+ New User"       onAction="#handleNewUser"      styleClass="btn-primary" />
+        <Button text="✎ Edit"           onAction="#handleEditUser"     styleClass="btn-secondary" />
+        <Button text="🔑 Reset Password" onAction="#handleResetPassword" styleClass="btn-warning" />
+        <Button text="⊘ Toggle Active"  onAction="#handleToggleActive" styleClass="btn-secondary" />
+        <Button text="↻ Refresh"        onAction="#handleRefresh"      styleClass="btn-secondary" />
+    </HBox>
+
+    <!-- Stats Bar -->
+    <HBox spacing="24" styleClass="stats-bar">
+        <Label fx:id="totalUsersLabel"  text="Total: 0"   styleClass="stat-chip" />
+        <Label fx:id="activeUsersLabel" text="Active: 0"  styleClass="stat-chip stat-chip-green" />
+        <Label fx:id="adminUsersLabel"  text="Admins: 0"  styleClass="stat-chip stat-chip-blue" />
+    </HBox>
+
+    <!-- Filters -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="filter-bar">
+        <Label text="Role:" />
+        <ComboBox fx:id="roleFilter" prefWidth="180" />
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="userTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colId"       text="ID"         prefWidth="50" />
+            <TableColumn fx:id="colFullName" text="Full Name"  prefWidth="180" />
+            <TableColumn fx:id="colUsername" text="Username"   prefWidth="130" />
+            <TableColumn fx:id="colRole"     text="Role"       prefWidth="130" />
+            <TableColumn fx:id="colEmail"    text="Email"      prefWidth="200" />
+            <TableColumn fx:id="colStatus"   text="Status"     prefWidth="90" />
+            <TableColumn fx:id="colSecQ"     text="Security Q" prefWidth="100" />
+            <TableColumn fx:id="colLastLogin" text="Last Login" prefWidth="160" />
+        </columns>
+        <placeholder><Label text="No users found." /></placeholder>
+    </TableView>
+</VBox>

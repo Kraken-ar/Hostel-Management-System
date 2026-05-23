@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/22"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.softtechnology.hms.controllers.ReservationController"
+      styleClass="module-container" spacing="16">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="module-header">
+        <Label text="Reservation Management" styleClass="module-title" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="+ New Reservation" onAction="#handleNew" styleClass="btn-primary" />
+        <Button text="✎ Edit" onAction="#handleEdit" styleClass="btn-secondary" />
+        <Button text="✓ Check-In" onAction="#handleCheckIn" styleClass="btn-success" />
+        <Button text="↩ Check-Out" onAction="#handleCheckOut" styleClass="btn-secondary" />
+        <Button text="✕ Cancel" onAction="#handleCancel" styleClass="btn-danger" />
+        <Button text="∅ No-Show" onAction="#handleNoShow" styleClass="btn-warning" />
+        <Button text="↻" onAction="#handleRefresh" styleClass="btn-secondary" />
+    </HBox>
+
+    <!-- Stats Bar -->
+    <HBox spacing="24" styleClass="stats-bar">
+        <Label fx:id="totalLabel" text="Total: 0" styleClass="stat-chip" />
+        <Label fx:id="checkInsTodayLabel" text="Check-ins Today: 0" styleClass="stat-chip stat-chip-green" />
+        <Label fx:id="checkOutsTodayLabel" text="Check-outs Today: 0" styleClass="stat-chip stat-chip-orange" />
+    </HBox>
+
+    <!-- Filters -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="filter-bar">
+        <Label text="Search:" />
+        <TextField fx:id="searchField" promptText="Guest name, room, status..." prefWidth="240" styleClass="search-field" />
+        <Label text="Status:" />
+        <ComboBox fx:id="statusFilter" prefWidth="140" />
+        <Label fx:id="periodLabel" text="Period:" />
+        <ComboBox fx:id="periodFilter" prefWidth="130" />
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="reservationTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="60" />
+            <TableColumn fx:id="colGuest" text="Guest" prefWidth="160" />
+            <TableColumn fx:id="colRoom" text="Room" prefWidth="80" />
+            <TableColumn fx:id="colCheckIn" text="Check-In" prefWidth="100" />
+            <TableColumn fx:id="colCheckOut" text="Check-Out" prefWidth="100" />
+            <TableColumn fx:id="colGuests" text="Guests" prefWidth="120" />
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="110" />
+            <TableColumn fx:id="colTotal" text="Total" prefWidth="100" />
+        </columns>
+        <placeholder><Label text="No reservations found." /></placeholder>
+    </TableView>
+</VBox>

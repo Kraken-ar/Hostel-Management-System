@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/22"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.softtechnology.hms.controllers.LoginController"
+           styleClass="login-root">
+
+    <VBox alignment="CENTER" spacing="0" maxWidth="420" maxHeight="580">
+        <styleClass>login-card</styleClass>
+
+        <!-- Header -->
+        <VBox alignment="CENTER" spacing="8" styleClass="login-header">
+            <Label text="🏨" styleClass="hotel-icon" />
+            <Label text="SoftTechnology" styleClass="brand-name" />
+            <Label text="Hotel Management System" styleClass="brand-subtitle" />
+        </VBox>
+
+        <!-- Form -->
+        <VBox spacing="16" styleClass="login-form">
+            <VBox spacing="6">
+                <Label text="Username" styleClass="field-label" />
+                <TextField fx:id="usernameField" promptText="Enter username" styleClass="login-field" />
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Password" styleClass="field-label" />
+                <PasswordField fx:id="passwordField" promptText="Enter password" styleClass="login-field" />
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <CheckBox fx:id="rememberMeCheck" text="Remember me" styleClass="remember-check" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Hyperlink text="Forgot password?" onAction="#handleForgotPassword"
+                           styleClass="forgot-link" />
+            </HBox>
+
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" />
+
+            <Button fx:id="loginButton" text="Sign In" onAction="#handleLogin"
+                    styleClass="login-button" maxWidth="Infinity" />
+        </VBox>
+
+        <!-- Footer -->
+        <HBox alignment="CENTER" styleClass="login-footer">
+            <Label fx:id="versionLabel" styleClass="version-label" />
+        </HBox>
+    </VBox>
+</StackPane>

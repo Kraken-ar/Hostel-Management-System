@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/22"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.softtechnology.hms.controllers.BillingController"
+      styleClass="module-container" spacing="16">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="module-header">
+        <Label text="Billing &amp; Payments" styleClass="module-title" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="+ Generate Invoice" onAction="#handleGenerateInvoice" styleClass="btn-primary" />
+        <Button text="💳 Record Payment" onAction="#handleRecordPayment" styleClass="btn-success" />
+        <Button text="↻ Refresh" onAction="#handleRefresh" styleClass="btn-secondary" />
+    </HBox>
+
+    <!-- Stats Bar -->
+    <HBox spacing="24" styleClass="stats-bar">
+        <Label fx:id="totalRevenueLabel" text="Daily: $0.00" styleClass="stat-chip stat-chip-green" />
+        <Label fx:id="monthlyRevenueLabel" text="Monthly: $0.00" styleClass="stat-chip stat-chip-blue" />
+        <Label fx:id="pendingInvoicesLabel" text="Pending: 0" styleClass="stat-chip stat-chip-orange" />
+    </HBox>
+
+    <!-- Filters -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="filter-bar">
+        <Label text="Search:" />
+        <TextField fx:id="searchField" promptText="Guest name, invoice number..." prefWidth="240" styleClass="search-field" />
+        <Label text="Status:" />
+        <ComboBox fx:id="statusFilter" prefWidth="140" />
+        <Label fx:id="periodLabel" text="Period:" />
+        <ComboBox fx:id="periodFilter" prefWidth="130" />
+    </HBox>
+
+    <!-- Split: Invoice table + Payment table -->
+    <SplitPane VBox.vgrow="ALWAYS" orientation="VERTICAL" dividerPositions="0.6">
+
+        <!-- Invoices -->
+        <VBox spacing="6">
+            <Label text="Invoices" styleClass="section-label" />
+            <TableView fx:id="invoiceTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                <columns>
+                    <TableColumn fx:id="colInvNumber" text="Invoice #" prefWidth="100" />
+                    <TableColumn fx:id="colGuest" text="Guest" prefWidth="160" />
+                    <TableColumn fx:id="colRoom" text="Room" prefWidth="80" />
+                    <TableColumn fx:id="colIssueDate" text="Date" prefWidth="100" />
+                    <TableColumn fx:id="colSubtotal" text="Subtotal" prefWidth="100" />
+                    <TableColumn fx:id="colTax" text="Tax (opt.)" prefWidth="90" />
+                    <TableColumn fx:id="colTotal" text="Total" prefWidth="110" />
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="120" />
+                </columns>
+                <placeholder><Label text="No invoices found. Generate invoices from checked-in reservations." /></placeholder>
+            </TableView>
+        </VBox>
+
+        <!-- Payments for selected invoice -->
+        <VBox spacing="6">
+            <Label text="Payment History (selected invoice)" styleClass="section-label" />
+            <TableView fx:id="paymentTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                <columns>
+                    <TableColumn fx:id="colPayDate" text="Date" prefWidth="150" />
+                    <TableColumn fx:id="colPayAmount" text="Amount" prefWidth="110" />
+                    <TableColumn fx:id="colPayMethod" text="Method" prefWidth="130" />
+                    <TableColumn fx:id="colPayRef" text="Reference #" prefWidth="150" />
+                    <TableColumn fx:id="colPayStatus" text="Status" prefWidth="100" />
+                </columns>
+                <placeholder><Label text="Select an invoice to view payments." /></placeholder>
+            </TableView>
+        </VBox>
+    </SplitPane>
+</VBox>

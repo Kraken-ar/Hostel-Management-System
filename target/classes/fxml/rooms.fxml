@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/22"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.softtechnology.hms.controllers.RoomController"
+      styleClass="module-container" spacing="16">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="module-header">
+        <Label text="Room Management" styleClass="module-title" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="+ Add Room" onAction="#handleAddRoom" styleClass="btn-primary" />
+        <Button text="✎ Edit" onAction="#handleEditRoom" styleClass="btn-secondary" />
+        <Button text="⇄ Status" onAction="#handleChangeStatus" styleClass="btn-secondary" />
+        <Button text="✕ Delete" onAction="#handleDeleteRoom" styleClass="btn-danger" />
+        <Button text="↻ Refresh" onAction="#handleRefresh" styleClass="btn-secondary" />
+    </HBox>
+
+    <!-- Stats Bar -->
+    <HBox spacing="24" styleClass="stats-bar">
+        <Label fx:id="totalRoomsLabel" text="Total: 0" styleClass="stat-chip" />
+        <Label fx:id="availableLabel" text="Available: 0" styleClass="stat-chip stat-chip-green" />
+        <Label fx:id="occupiedLabel" text="Occupied: 0" styleClass="stat-chip stat-chip-red" />
+    </HBox>
+
+    <!-- Filters -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="filter-bar">
+        <Label text="Search:" />
+        <TextField fx:id="searchField" promptText="Room number, type, status..." prefWidth="280" styleClass="search-field" />
+        <Label text="Status:" />
+        <ComboBox fx:id="statusFilter" prefWidth="160" />
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="roomTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colRoomNumber" text="Room #" prefWidth="90" />
+            <TableColumn fx:id="colFloor" text="Floor" prefWidth="80" />
+            <TableColumn fx:id="colType" text="Type" prefWidth="110" />
+            <TableColumn fx:id="colCapacity" text="Capacity" prefWidth="90" />
+            <TableColumn fx:id="colPrice" text="Price/Night" prefWidth="110" />
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="110" />
+            <TableColumn fx:id="colAmenities" text="Amenities" prefWidth="300" />
+        </columns>
+        <placeholder><Label text="No rooms found. Click '+ Add Room' to get started." /></placeholder>
+    </TableView>
+</VBox>
